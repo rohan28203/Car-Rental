@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css" rel="stylesheet"/>
+    <link rel="stylesheet" href="/code/CSS/register.css" />
+    <title>Register | Car Rental</title>
+</head>
+<body>
+    <div class="modal-overlay" id="modalOverlay" onclick="closeModalOutside(event)">
+    <div class="modal">
+    <div class="modal-header">
+        <h2>Welcome to CarRental</h2>
+        <button class="modal-close" onclick="closeModal()" aria-label="Close">&times;</button>
+    </div>
+    <div class="modal-body">
+        <div class="modal-tabs">
+            <button class="modal-tab active" onclick="switchTab('login')">Login</button>
+            <button class="modal-tab" onclick="switchTab('register')">Register</button>
+        </div>
+ 
+    <!-- Login Panel -->
+    <div class="tab-panel active" id="tab-login">
+        <div class="form-group">
+            <label>Email or Phone</label>
+            <input type="text" id="lEmail" placeholder="Enter email or phone">
+        </div>
+        <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="lPassword" placeholder="Your password">
+        </div>
+        <div style="text-align:right;font-size:0.82rem;margin-bottom:0.5rem;">
+            <a href="#" style="color:var(--accent);text-decoration:none;">Forgot password?</a>
+        </div>
+        <button class="modal-submit" onclick="handleLogin()">Login to CarRental</button>
+        <div class="divider">or continue with</div>
+        <div class="social-btns">
+            <button class="social-btn" onclick="socialLogin('Google')">Continue with Google</button>
+            <button class="social-btn" onclick="socialLogin('Facebook')">Continue with Facebook</button>
+        </div>
+        <p class="modal-note">Don't have an account? <a onclick="switchTab('register')">Register free →</a></p>
+    </div>
+
+    <!-- Register Panel -->
+    <div class="tab-panel" id="tab-register">
+        <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" id="rName" placeholder="Your full name">
+        </div>
+        <div class="form-group">
+            <label>Email</label>
+            <input type="email" id="rEmail" placeholder="email@example.com">
+        </div>
+        <div class="form-group">
+            <label>Phone</label>
+            <input type="tel" id="rPhone" placeholder="+91 XXXXX XXXXX">
+        </div>
+        <div class="otp-actions" aria-label="Phone verification">
+            <button class="btn-secondary" type="button" id="sendOtpBtn" onclick="sendOtp()">Send OTP</button>
+            <div class="otp-status" id="otpStatus" aria-live="polite"></div>
+        </div>
+        <div class="form-group hidden" id="otpGroup">
+            <label>Verification Code (OTP)</label>
+            <input type="text" id="rOtp" inputmode="numeric" autocomplete="one-time-code" placeholder="Enter 6 digit OTP">
+            <div class="otp-help">
+                <span id="otpHelp">We’ll send a code to your phone.</span>
+                <button class="link-btn" type="button" id="resendOtpBtn" onclick="sendOtp(true)" disabled>Resend</button>
+            </div>
+        </div>
+        <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="rPassword" placeholder="Create a strong password">
+        </div>
+        <div class="form-group">
+            <label>Confirm Password</label>
+            <input type="password" id="rConfirm" placeholder="Repeat password">
+        </div>
+        <button class="modal-submit" id="registerBtn" onclick="handleRegister()">Create Account</button>
+        <p class="modal-note">By registering, you agree to our <a href="#">Terms of Use</a></p>
+    </div>
+    </div>
+</div>
+</div>
+
+
+<script src="/code/JavaScript/register.js" defer></script>
+</body>
+</html>

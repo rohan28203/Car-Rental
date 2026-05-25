@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css" rel="stylesheet"/>
+    <!-- <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css"> -->
+    <link rel="stylesheet" href="/code/CSS/index.css">
+    <title>Car Rental</title>
+</head>
+<body class="home">
+
+    <!-- Background video section -->
+    <div class="bg-video" aria-hidden="true">
+        <video class="bg-video__media" muted loop playsinline preload="auto"
+            poster="https://i.pinimg.com/736x/05/b0/be/05b0be2e36623baf6d8153f6103427fa.jpg">
+            <source src="https://media.gettyimages.com/id/1169213003/video/driving-fast-with-a-sports-car-on-a-winding-country-road-surrounded-by-lush-foliage.mp4?s=mp4-640x640-gi&k=20&c=jPhGRY0gb3XfV0oYPvDHXs9qVjHOdeZhl7qCxLAXGpw=" type="video/mp4">
+        </video>
+    </div>
+
+    <!-- Navigation and Header Section -->
+    <header id="home">
+        <nav>
+            <div class="nav_header">
+                <div class="nav_logo">
+                    <a href="#" class="logo">
+                        <img src="https://d1csarkz8obe9u.cloudfront.net/posterpreviews/rental-car-logo-design-template-9916b15d89a5d05cb6a0ec86c37bde2c_screen.jpg?ts=1737696197" alt="Car Rental Logo" class="logo-dark">
+                        <span>AutoMobile</span>
+                    </a>
+                </div>
+                <div class="nav_menu_btn" id="menu_btn">
+                    <i class="ri-menu-line"></i>
+                </div>
+            </div>
+            <ul class="nav_links" id="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="deal.html">Rental Deal</a></li>
+                <li><a href="whyChooseUs.html">Why Choose Us</a></li>
+                <li><a href="testimonials.html">Testimonials</a></li>
+                <li class="nav_link--mobile-only"><a href="register.html">Register</a></li>
+
+            </ul>
+            <div class="nav_btn">
+                <a class="btn" href="register.html">Register</a>
+            </div>
+        </nav>
+
+            <!-- <div class="header_container" id="home"> -->
+                <!-- <div class="header_image">
+                    <img src="https://i.pinimg.com/736x/05/b0/be/05b0be2e36623baf6d8153f6103427fa.jpg" alt="header">
+                </div> -->
+
+                <!-- Header Content section  -->
+                <div class="header_content">
+                    <h2>👍 100% Trusted car rental platform in India</h2>
+                    <h1>RENT A CAR FOR YOUR NEXT ADVENTURE</h1>
+                    <p class="section_description">Whether you're planning a weekend getaway, a business trip, or a family vacation, our car rental service has you covered.<br>Choose from a wide range of vehicles that fit every trip and budget.<br>Enjoy competitive prices and exceptional customer service, so booking stays quick and simple.<br>Book with us today and experience the freedom of the open road!</p>
+                </div>
+            </div>
+    </header>
+
+    <!-- Location and Search Section -->
+    <section class="header_form">
+        <form action="/">
+            <div class="input_group">
+                <label for="input_location">Pick up Location</label>
+                <input type="text" id="input_location" name="input_location" placeholder="Enter Location" required />
+            </div>
+
+            <div class="input_group">
+                <label for="start_date">Pick up Date</label>
+                <input type="date" id="start_date" name="start_date" required />
+            </div>
+
+            <div class="input_group">
+                <label for="end_date">Return Date</label>
+                <input type="date" id="end_date" name="end_date"  required />
+                
+            </div>
+            <button class="btn" type="submit">Search<i class="ri-search-line"></i></button>
+        </form>
+    </section>
+
+    <!-- About & How it works section -->
+
+    <section class="about_containers" id="about">
+        <h2 class="section_header">How it work</h2>
+        <p class="section_description">
+            Renting a car with  us is simple! Choose your location, select your dates, and pick your dates, 
+            and pick your perfect car from our wide selection. With competitive prices and exceptional 
+            customer service, we make it easy for you to find the perfect car for your needs. Book with 
+            us today and experience the freedom of the open road!
+        </p>
+        <div class="about_container">
+            <div class="about_card">
+                <span>
+                    <i class="ri-map-pin-2-fill"></i>
+                </span>
+                <h4>Choose Your Location</h4>
+                <p>
+                    Select your desired pick-up location from our extensive network of rental locations 
+                    across the country. Whether you're in a bustling city or a serene countryside, 
+                    we have a convenient location near you.
+                </p>
+            </div>
+            <div class="about_card">
+                <span>
+                    <i class="ri-calendar-event-fill"></i>
+                </span>
+                <h4>Pick-up Dates</h4>
+                <p>
+                    Choose the exact date and time for your car pick-up. Our flexible rental options 
+                    allow you to select the duration of your rental, whether it's for a day, a week, 
+                    or even longer. We accommodate various rental durations to suit your needs.
+                </p>
+            </div>
+            <div  class="about_card">
+                <span>
+                    <i class="ri-roadster-fill"></i>
+                </span>
+                <h4>Book Your Car</h4>
+                <p>
+                    Complete your booking with just a few clicks, and we'll prepare your chosen car 
+                    for you. Our user-friendly booking process ensures a seamless experience, 
+                    allowing you to confirm your reservation quickly and easily. Once your booking 
+                    is confirmed, you can look forward to picking up your car and hitting the road 
+                    with confidence, knowing that we've got you covered every step of the way.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Deals Section  -->
+    <section class="deal" id="deals">
+        <div class="deal_container">
+            <h2 class="section_header">Most popular car rentals deals</h2>
+            <p class="section_description">
+                Explore our top car rental deals, handpicked for excellent value and comfort. 
+                Book today and drive your favorite ride at an unbeatable price.
+            </p>
+
+            <div class="deal_tab" role="tablist">
+                <button class="btn active" data-id="honda" role="tab" aria-selected="true">Honda</button>
+                <button class="btn" data-id="tata" role="tab" aria-selected="false">Tata</button>
+                <button class="btn" data-id="suzuki" role="tab" aria-selected="false">Suzuki</button>
+                <button class="btn" data-id="toyota" role="tab" aria-selected="false">Toyota</button>
+            </div>
+
+            <div class="deal_cards" id="deal_cards"></div>
+
+            <div class="deal_navigation">
+                <button class="deal_arrow" id="prev_deal"><i class="ri-arrow-left-line"></i></button>
+                <button class="deal_arrow" id="next_deal"><i class="ri-arrow-right-line"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <section class="section_container home-cta" aria-label="Booking call to action">
+        <div class="home-cta__perks" aria-label="Service highlights">
+            <article class="home-cta__perk">
+                <i class="ri-shield-check-line" aria-hidden="true"></i>
+                <h3>Clean &amp; verified cars</h3>
+                <p>Every listing includes quality checks and transparent details.</p>
+            </article>
+            <article class="home-cta__perk">
+                <i class="ri-coupon-3-line" aria-hidden="true"></i>
+                <h3>Best value bundles</h3>
+                <p>Choose daily plans that fit your city rides and long trips.</p>
+            </article>
+            <article class="home-cta__perk">
+                <i class="ri-customer-service-2-line" aria-hidden="true"></i>
+                <h3>Support when needed</h3>
+                <p>Help with booking changes and quick rebooking options.</p>
+            </article>
+        </div>
+        <div class="cta">
+            <div class="cta__content">
+                <h2>Ready to book your next ride?</h2>
+                <p>Pick your city, choose your dates, and get moving.</p>
+            </div>
+            <div class="cta__actions">
+                <a class="btn" href="Rental.html">Book a Car</a>
+                <a class="btn btn--ghost" href="register.html">Create Account</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section class="choose" id="choose">
+        <div class="section_container choose_inner">
+            <h2 class="section_header">Why Choose Us</h2>
+            <p class="section_description">
+                Our commitment to quality and customer satisfaction sets us apart.
+                Choose us for value, reliability, and a seamless booking experience.
+            </p>
+            <div class="choose_grid">
+                <div class="choose_card">
+                    <i class="ri-medal-line"></i>
+                    <h3>Trusted Vehicles</h3>
+                    <p>All cars are regularly inspected, sanitized and covered by comprehensive insurance.</p>
+                </div>
+                <div class="choose_card">
+                    <i class="ri-timer-flash-line"></i>
+                    <h3>24/7 Support</h3>
+                    <p>Round-the-clock assistance for pickup, return, and roadside support.</p>
+                </div>
+                <div class="choose_card">
+                    <i class="ri-money-dollar-circle-line"></i>
+                    <h3>Best Price Guarantee</h3>
+                    <p>Competitive pricing with transparent fees and no hidden costs.</p>
+                </div>
+                <div class="choose_card">
+                    <i class="ri-map-pin-2-line"></i>
+                    <h3>Wide Coverage</h3>
+                    <p>Multiple pickup locations across cities and flexible drop-off options.</p>
+                </div>
+                <div class="choose_card">
+                    <i class="ri-wallet-line"></i>
+                    <h3>Flexible Payment Options</h3>
+                    <p>Pay securely via cards, UPI, wallets, or cash on pickup.</p>
+                </div>
+                <div class="choose_card">
+                    <i class="ri-shield-check-line"></i>
+                    <h3>Safety First</h3>
+                    <p>Drivers and vehicles follow strict health and safety protocols.</p>
+                </div>
+                <div class="choose_card">
+                    <i class="ri-taxi-line"></i>
+                    <h3>Wide Fleet</h3>
+                    <p>Choose from hatchbacks, sedans, SUVs, and premium cars.</p>
+                </div>
+                <div class="choose_card">
+                    <i class="ri-star-line"></i>
+                    <h3>Customer Satisfaction</h3>
+                    <p>Highly rated reviews and repeat customers worldwide.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section class="testimonials" id="testimonials">
+        <div class="section_container">
+            <h2 class="section_header">Reviews</h2>
+            <p class="section_description">Hear from our happy customers who love our service.</p>
+            <p class="section_note">Join 12,000+ satisfied drivers and book your ride today.</p>
+            <div class="testimonials_slider">
+                <div class="testimonials_nav">
+                    <button id="prev_testimonial" class="deal_arrow" aria-label="Previous testimonials">❮</button>
+                    <button id="next_testimonial" class="deal_arrow" aria-label="Next testimonials">❯</button>
+                </div>
+                <div class="testimonials_grid" id="testimonials_grid">
+                    <div class="testimonial_card">
+                        <img src="https://thumbs.dreamstime.com/b/like-happy-excited-indian-woman-looking-approvingly-camera-showing-thumbs-up-like-sign-positive-something-good-great-news-428048108.jpg" alt="Priya Sharma Avatar" class="testimonial-avatar">
+                        <p>“Amazing service and clean cars. Booking was easy and support was always available. Highly recommend!”</p>
+                        <h4>Priya Sharma</h4>
+                        <div class="testimonial-stars">★★★★★</div>
+                        <span>Business Traveler</span>
+                    </div>
+                    <div class="testimonial_card">
+                        <img src="https://via.placeholder.com/50x50/2e2a40/ffffff?text=RV" alt="Rahul Verma Avatar" class="testimonial-avatar">
+                        <p>“The car arrived on time and the driver was very professional. Great value for money.”</p>
+                        <h4>Rahul Verma</h4>
+                        <div class="testimonial-stars">★★★★★</div>
+                        <span>Family Trip</span>
+                    </div>
+                    <div class="testimonial_card">
+                        <img src="https://via.placeholder.com/50x50/f1f2ff/000000?text=AR" alt="Anjali Rao Avatar" class="testimonial-avatar">
+                        <p>“Fantastic fleet options and the booking process was very smooth. We will definitely use again.”</p>
+                        <h4>Anjali Rao</h4>
+                        <div class="testimonial-stars">★★★★★</div>
+                        <span>Weekend Getaway</span>
+                    </div>
+                    <div class="testimonial_card">
+                        <img src="https://via.placeholder.com/50x50/ffffff/8a79f0?text=KJ" alt="Karan Jhunjhunwala Avatar" class="testimonial-avatar">
+                        <p>“Best customer support ever. They solved my issue quickly and arranged the pickup in minutes.”</p>
+                        <h4>Karan Jhunjhunwala</h4>
+                        <div class="testimonial-stars">★★★★★</div>
+                        <span>Corporate Rental</span>
+                    </div>
+                    <div class="testimonial_card">
+                        <img src="https://via.placeholder.com/50x50/8a79f0/ffffff?text=SG" alt="Sakshi Gupta Avatar" class="testimonial-avatar">
+                        <p>“Super convenient pick-up and drop. Car condition was perfect and the whole process was offline too.”</p>
+                        <h4>Sakshi Gupta</h4>
+                        <div class="testimonial-stars">★★★★★</div>
+                        <span>Weekend Trip</span>
+                    </div>
+                    <div class="testimonial_card">
+                        <img src="https://via.placeholder.com/50x50/2e2a40/ffffff?text=VB" alt="Vikram Bose Avatar" class="testimonial-avatar">
+                        <p>“Driver was polite, the app had real-time updates, and pricing transparency was excellent.”</p>
+                        <h4>Vikram Bose</h4>
+                        <div class="testimonial-stars">★★★★★</div>
+                        <span>City Travel</span>
+                    </div>
+                    <div class="testimonial_card">
+                        <img src="https://via.placeholder.com/50x50/f1f2ff/000000?text=MS" alt="Meera Singh Avatar" class="testimonial-avatar">
+                        <p>“Worked great for our family vacation—spacious SUV and helpful staff.”</p>
+                        <h4>Meera Singh</h4>
+                        <div class="testimonial-stars">★★★★★</div>
+                        <span>Family Trip</span>
+                    </div>
+                    <div class="testimonial_card">
+                        <img src="https://via.placeholder.com/50x50/ffffff/8a79f0?text=AK" alt="Aditya Khandelwal Avatar" class="testimonial-avatar">
+                        <p>“Easy cancellations and quick support response. Definitely using next time as well.”</p>
+                        <h4>Aditya Khandelwal</h4>
+                        <div class="testimonial-stars">★★★★★</div>
+                        <span>Business</span>
+                    </div>
+                    <div class="testimonial_card">
+                        <img src="https://via.placeholder.com/50x50/8a79f0/ffffff?text=NK" alt="Neha Kapoor Avatar" class="testimonial-avatar">
+                        <p>“Superb cars and attractive deals. I could book a premium sedan at a great price.”</p>
+                        <h4>Neha Kapoor</h4>
+                        <div class="testimonial-stars">★★★★★</div>
+                        <span>Weekend Escape</span>
+                    </div>
+                    <div class="testimonial_card">
+                        <img src="https://via.placeholder.com/50x50/2e2a40/ffffff?text=HP" alt="Harish Patel Avatar" class="testimonial-avatar">
+                        <p>“Smooth billing, friendly staff, and clean vehicles makes them my first choice.”</p>
+                        <h4>Harish Patel</h4>
+                        <div class="testimonial-stars">★★★★★</div>
+                        <span>Corporate Rental</span>
+                    </div>
+                    <div class="testimonial_card">
+                        <img src="https://via.placeholder.com/50x50/f1f2ff/000000?text=RM" alt="Ritu Menon Avatar" class="testimonial-avatar">
+                        <p>“Great package for long drives. The car comfort was outstanding for our group.”</p>
+                        <h4>Ritu Menon</h4>
+                        <div class="testimonial-stars">★★★★★</div>
+                        <span>Long Drive</span>
+                    </div>
+                    <div class="testimonial_card">
+                        <img src="https://via.placeholder.com/50x50/ffffff/8a79f0?text=SI" alt="Shailesh Iyer Avatar" class="testimonial-avatar">
+                        <p>“Quick booking in less than 2 minutes, and the return process was super convenient.”</p>
+                        <h4>Shailesh Iyer</h4>
+                        <div class="testimonial-stars">★★★★★</div>
+                        <span>Quick Trip</span>
+                    </div>
+                    <div class="testimonial_card">
+                        <img src="https://via.placeholder.com/50x50/8a79f0/ffffff?text=ND" alt="Nikhil Dubey Avatar" class="testimonial-avatar">
+                        <p>“Great choice for last-minute rentals. The staff made everything seamless.”</p>
+                        <h4>Nikhil Dubey</h4>
+                        <div class="testimonial-stars">★★★★★</div>
+                        <span>Last-Minute Booking</span>
+                    </div>
+                    <div class="testimonial_card">
+                        <img src="https://via.placeholder.com/50x50/2e2a40/ffffff?text=SP" alt="Sonal Patil Avatar" class="testimonial-avatar">
+                        <p>“Perfectly maintained car and complete transparency in pricing. Five stars!”</p>
+                        <h4>Sonal Patil</h4>
+                        <div class="testimonial-stars">★★★★★</div>
+                        <span>Family Vacation</span>
+                    </div>
+                    <div class="testimonial_card">
+                        <img src="https://via.placeholder.com/50x50/f1f2ff/000000?text=VS" alt="Vivek Singh Avatar" class="testimonial-avatar">
+                        <p>“Very easy to change dates and they gave an upgrade without extra cost. Superb flexibility.”</p>
+                        <h4>Vivek Singh</h4>
+                        <div class="testimonial-stars">★★★★★</div>
+                        <span>Flexible Travel</span>
+                    </div>
+                    <div class="testimonial_card">
+                        <img src="https://via.placeholder.com/50x50/ffffff/8a79f0?text=RM" alt="Rhea Malhotra Avatar" class="testimonial-avatar">
+                        <p>“My go-to rental service whenever I need a reliable car on short notice.”</p>
+                        <h4>Rhea Malhotra</h4>
+                        <div class="testimonial-stars">★★★★★</div>
+                        <span>Frequent Renter</span>
+                    </div>
+                    <div class="testimonial_card">
+                        <img src="https://via.placeholder.com/50x50/8a79f0/ffffff?text=SY" alt="Seema Yadav Avatar" class="testimonial-avatar">
+                        <p>“Super swift pick-up, the car was clean, and the agent was extremely helpful.”</p>
+                        <h4>Seema Yadav</h4>
+                        <div class="testimonial-stars">★★★★★</div>
+                        <span>Express Booking</span>
+                    </div>
+                    <div class="testimonial_card">
+                        <img src="https://via.placeholder.com/50x50/2e2a40/ffffff?text=AM" alt="Arjun Mehta Avatar" class="testimonial-avatar">
+                        <p>“Great family cab, the baby seat was ready and the driver helped with luggage.”</p>
+                        <h4>Arjun Mehta</h4>
+                        <div class="testimonial-stars">★★★★★</div>
+                        <span>Family Trip</span>
+                    </div>
+                    <div class="testimonial_card">
+                        <img src="https://via.placeholder.com/50x50/f1f2ff/000000?text=PA" alt="Priyanka Arora Avatar" class="testimonial-avatar">
+                        <p>“Amazing support and quick rebooking options given a flight delay.”</p>
+                        <h4>Priyanka Arora</h4>
+                        <div class="testimonial-stars">★★★★★</div>
+                        <span>Travel Change</span>
+                    </div>
+                    <div class="testimonial_card">
+                        <img src="https://via.placeholder.com/50x50/ffffff/8a79f0?text=AC" alt="Amit Chaturvedi Avatar" class="testimonial-avatar">
+                        <p>“Perfectly organized for a city tour, made our weekend unforgettable.”</p>
+                        <h4>Amit Chaturvedi</h4>
+                        <div class="testimonial-stars">★★★★★</div>
+                        <span>City Tour</span>
+                    </div>
+                </div>
+        </div>
+    </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer__inner">
+            <div class="footer__brand">
+                <h3>AutoMobile</h3>
+                <p>Reliable car rental services across India. Fast booking, roadside assistance, and 24/7 support.</p>
+                <div class="footer__social">
+                    <a href="#"><i class="ri-facebook-fill"></i></a>
+                    <a href="#"><i class="ri-twitter-fill"></i></a>
+                    <a href="#"><i class="ri-instagram-fill"></i></a>
+                </div>
+            </div>
+
+            <div class="footer__links">
+                <div>
+                    <h4>Quick Links</h4>
+                    <a href="#home">Home</a>
+                    <a href="about.html">About</a>
+                    <a href="deal.html">Rental Deal</a>
+                    <a href="whyChooseUs.html">Why Choose Us</a>
+                </div>
+                <div>
+                    <h4>Support</h4>
+                    <a href="#">Help Center</a>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Contact</a>
+                </div>
+            </div>
+
+            <div class="footer__contact">
+                <h4>Contact</h4>
+                <p><i class="ri-mail-line"></i> support@rentalcar.com</p>
+                <p><i class="ri-phone-fill"></i> +91 12345 67890</p>
+                <p><i class="ri-map-pin-2-fill"></i> 123 Main Street, City, India</p>
+            </div>
+        </div>
+
+        <div class="footer__bottom">
+            <p>&copy; 2026 AutoMobile. All rights reserved.</p>
+            <p>Made with ❤️ for your next journey.</p>
+        </div>
+    </footer>
+
+
+    <script src="https://unpkg.com/scrollreveal"></script>
+    <script src="/code/JavaScript/main.js"></script>
+</body>
+</html>

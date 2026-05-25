@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css" rel="stylesheet"/>
+    <link rel="stylesheet" href="/code/CSS/index.css">
+    <link rel="stylesheet" href="/code/CSS/deal.css">
+    <title>Rental Deals | AutoMobile</title>
+</head>
+<body class="page deal-page">
+
+    <div class="bg-video" aria-hidden="true">
+        <video class="bg-video__media" autoplay muted loop playsinline preload="auto"
+            poster="https://i.pinimg.com/736x/05/b0/be/05b0be2e36623baf6d8153f6103427fa.jpg">
+            <source src="https://media.gettyimages.com/id/1169213003/video/driving-fast-with-a-sports-car-on-a-winding-country-road-surrounded-by-lush-foliage.mp4?s=mp4-640x640-gi&k=20&c=jPhGRY0gb3XfV0oYPvDHXs9qVjHOdeZhl7qCxLAXGpw=" type="video/mp4">
+        </video>
+    </div>
+
+    <header class="page-header">
+        <nav>
+            <div class="nav_header">
+                <div class="nav_logo">
+                    <a href="index.html" class="logo" aria-label="AutoMobile home">
+                        <img src="https://d1csarkz8obe9u.cloudfront.net/posterpreviews/rental-car-logo-design-template-9916b15d89a5d05cb6a0ec86c37bde2c_screen.jpg?ts=1737696197" alt="Car Rental Logo" class="logo-dark">
+                        <span>AutoMobile</span>
+                    </a>
+                </div>
+                <div class="nav_menu_btn" id="menu_btn" aria-label="Open menu" role="button" tabindex="0">
+                    <i class="ri-menu-line" aria-hidden="true"></i>
+                </div>
+            </div>
+            <ul class="nav_links" id="nav-links">
+                <li><a href="user.html">Dashboard</a></li>
+                <li><a href="deal.html" class="active" aria-current="page">Rental</a></li>
+                <li class="nav_link--mobile-only"><a class="nav_link_btn" href="user.html?openSettings=1&tab=profile"><i class="ri-user-3-line" aria-hidden="true"></i> Profile</a></li>
+                <li><a class="nav_link_btn" href="user.html?openSettings=1"><i class="ri-settings-3-line" aria-hidden="true"></i> Settings</a></li>
+            </ul>
+            <div class="nav_btn">
+                <a class="btn" href="Rental.html">Book Now</a>
+                <a class="nav_profile_btn" href="user.html?openSettings=1&tab=profile" aria-label="Open profile">
+                    <span class="nav_profile_btn__avatar" id="navProfileAvatar" aria-hidden="true">
+                        <img id="navProfileImg" alt="" />
+                        <span class="nav_profile_btn__avatar_text" id="navProfileAvatarText">U</span>
+                    </span>
+                    <span class="nav_profile_btn__name" id="navProfileName">User</span>
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="page-main" id="main">
+        <section class="page-hero" aria-labelledby="deal-title">
+            <div class="page-hero__inner">
+                <p class="page-hero__eyebrow">Rental Deals</p>
+                <h1 id="deal-title">Find the best price for your next ride</h1>
+                <p class="page-hero__lead">Compare cars by brand, sort by price, and book instantly.</p>
+                <div class="page-hero__cta">
+                    <a class="btn" href="Rental.html">Book a Car</a>
+                    <a class="btn btn--ghost" href="#deals">Browse Deals</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="deal deal-page__section" id="deals" aria-labelledby="deals-heading">
+            <div class="deal_container">
+                <h2 class="section_header" id="deals-heading">Most popular car rentals deals</h2>
+                <p class="section_description">
+                    Explore our top car rental deals, handpicked for excellent value and comfort.
+                </p>
+
+                <div class="deal_toolbar" role="region" aria-label="Deal filters">
+                    <label class="deal_toolbar__field">
+                        <span>Search</span>
+                        <input id="deal_search" type="search" placeholder="Search car name (e.g., City, Fortuner)">
+                    </label>
+                    <label class="deal_toolbar__field">
+                        <span>Sort</span>
+                        <select id="deal_sort">
+                            <option value="recommended">Recommended</option>
+                            <option value="price_asc">Price: Low to High</option>
+                            <option value="price_desc">Price: High to Low</option>
+                            <option value="rating_desc">Rating: High to Low</option>
+                        </select>
+                    </label>
+                    <div class="deal_toolbar__meta" aria-live="polite">
+                        <span id="deal_result_count">0 deals</span>
+                        <span class="deal_toolbar__dot" aria-hidden="true">•</span>
+                        <span id="deal_page_info">Page 1</span>
+                    </div>
+                </div>
+
+                <div class="deal_tab" role="tablist" aria-label="Brands">
+                    <button class="btn active" data-id="all" role="tab" aria-selected="true">All</button>
+                    <button class="btn" data-id="honda" role="tab" aria-selected="false">Honda</button>
+                    <button class="btn" data-id="tata" role="tab" aria-selected="false">Tata</button>
+                    <button class="btn" data-id="suzuki" role="tab" aria-selected="false">Suzuki</button>
+                    <button class="btn" data-id="toyota" role="tab" aria-selected="false">Toyota</button>
+                </div>
+
+                <div class="deal_cards deal_cards--grid" id="deal_cards" aria-live="polite"></div>
+
+                <div class="deal_navigation deal_navigation--bottom" aria-label="Deal navigation">
+                    <button class="deal_arrow deal_arrow--bottom" id="prev_deal" type="button">
+                        <i class="ri-arrow-left-line" aria-hidden="true"></i>
+                        Previous
+                    </button>
+                    <div class="deal_pager" id="deal_pager" aria-label="Page numbers"></div>
+                    <button class="deal_arrow deal_arrow--bottom" id="next_deal" type="button">
+                        Next
+                        <i class="ri-arrow-right-line" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section class="section_container deal-perks" aria-label="Deal perks">
+            <div class="deal-perks__grid">
+                <div class="deal-perk">
+                    <i class="ri-shield-check-line" aria-hidden="true"></i>
+                    <h3>Clean & verified cars</h3>
+                    <p>Every listing includes quality checks and transparent details.</p>
+                </div>
+                <div class="deal-perk">
+                    <i class="ri-coupon-3-line" aria-hidden="true"></i>
+                    <h3>Best value bundles</h3>
+                    <p>Choose daily plans that fit your city rides and long trips.</p>
+                </div>
+                <div class="deal-perk">
+                    <i class="ri-customer-service-2-line" aria-hidden="true"></i>
+                    <h3>Support when needed</h3>
+                    <p>Help with booking changes and quick rebooking options.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section_container deal-cta" aria-label="Booking call to action">
+            <div class="cta">
+                <div class="cta__content">
+                    <h2>Ready to book your next ride?</h2>
+                    <p>Pick your city, choose your dates, and get moving.</p>
+                </div>
+                <div class="cta__actions">
+                    <a class="btn" href="Rental.html">Book a Car</a>
+                    <a class="btn btn--ghost" href="register.html">Create Account</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer__inner">
+            <div class="footer__brand">
+                <h3>AutoMobile</h3>
+                <p>Reliable car rental services across India. Fast booking, roadside assistance, and 24/7 support.</p>
+                <div class="footer__social">
+                    <a href="#"><i class="ri-facebook-fill"></i></a>
+                    <a href="#"><i class="ri-twitter-fill"></i></a>
+                    <a href="#"><i class="ri-instagram-fill"></i></a>
+                </div>
+            </div>
+
+            <div class="footer__links">
+                <div>
+                    <h4>Quick Links</h4>
+                    <a href="index.html#home">Home</a>
+                    <a href="user.html">Dashboard</a>
+                    <a href="about.html">About</a>
+                    <a href="deal.html">Rental Deal</a>
+                    <a href="whyChooseUs.html">Why Choose Us</a>
+                </div>
+                <div>
+                    <h4>Support</h4>
+                    <a href="#">Help Center</a>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Contact</a>
+                </div>
+            </div>
+
+            <div class="footer__contact">
+                <h4>Contact</h4>
+                <p><i class="ri-mail-line"></i> support@rentalcar.com</p>
+                <p><i class="ri-phone-fill"></i> +91 12345 67890</p>
+                <p><i class="ri-map-pin-2-fill"></i> 123 Main Street, City, India</p>
+            </div>
+        </div>
+
+        <div class="footer__bottom">
+            <p>&copy; 2026 AutoMobile. All rights reserved.</p>
+            <p>Made with love for your next journey.</p>
+        </div>
+    </footer>
+
+    <script>
+        (function () {
+            const params = new URLSearchParams(window.location.search);
+            if (params.get('embed') === '1') document.body.classList.add('embedded');
+        })();
+    </script>
+    <script>
+        (function () {
+            const USERS_KEY = 'automobile_users_v1';
+            const SESSION_KEY = 'automobile_session_v1';
+
+            const normalizePhone = (value) => String(value || '').replace(/[^\d+]/g, '').trim();
+            const getSession = () => {
+                try { return JSON.parse(localStorage.getItem(SESSION_KEY) || 'null'); } catch { return null; }
+            };
+            const getUsers = () => {
+                try {
+                    const parsed = JSON.parse(localStorage.getItem(USERS_KEY) || '[]');
+                    return Array.isArray(parsed) ? parsed : [];
+                } catch { return []; }
+            };
+            const findCurrentUser = () => {
+                const session = getSession();
+                if (!session) return null;
+                const users = getUsers();
+                const id = String(session.userId || '').toLowerCase().trim();
+                const phoneId = normalizePhone(session.phone || session.userId);
+                return users.find(u =>
+                    String(u.email || '').toLowerCase() === id ||
+                    String(u.phone || '') === phoneId
+                ) || null;
+            };
+            const getInitials = (name) => {
+                const cleaned = String(name || '').trim();
+                if (!cleaned) return 'U';
+                const parts = cleaned.split(/\s+/).filter(Boolean);
+                const first = (parts[0] && parts[0][0]) ? parts[0][0] : 'U';
+                const last = parts.length > 1 && parts[parts.length - 1][0] ? parts[parts.length - 1][0] : '';
+                return (first + last).toUpperCase();
+            };
+
+            const DEFAULT_AVATAR_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="32" fill="#b8b8b8"/><path d="M32 34c8 0 14-6 14-14S40 6 32 6 18 12 18 20s6 14 14 14zm0 6c-12 0-22 6-22 14v4h44v-4c0-8-10-14-22-14z" fill="#fff" opacity="0.92"/></svg>`;
+            const defaultAvatarUrl = `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(DEFAULT_AVATAR_SVG)}`;
+
+            const user = findCurrentUser();
+            const name = user?.name || 'User';
+            const avatarUrl = user?.avatarUrl || user?.photoUrl || user?.photo || '';
+
+            const nameEl = document.getElementById('navProfileName');
+            const imgEl = document.getElementById('navProfileImg');
+            const avatarWrap = document.getElementById('navProfileAvatar');
+            const initialsEl = document.getElementById('navProfileAvatarText');
+
+            if (nameEl) nameEl.textContent = name;
+            if (initialsEl) initialsEl.textContent = getInitials(name);
+            if (imgEl) imgEl.src = avatarUrl ? String(avatarUrl) : defaultAvatarUrl;
+            if (avatarWrap) avatarWrap.classList.toggle('has-photo', Boolean(avatarUrl));
+        })();
+    </script>
+    <script src="/code/JavaScript/deal.js" defer></script>
+</body>
+</html>

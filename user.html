@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css" rel="stylesheet"/>
+    <link rel="stylesheet" href="/code/CSS/index.css">
+    <link rel="stylesheet" href="/code/CSS/user.css">
+    <title>User Home | AutoMobile</title>
+</head>
+<body class="page user-page">
+
+    <div class="bg-video" aria-hidden="true">
+        <video class="bg-video__media" autoplay muted loop playsinline preload="auto"
+            poster="https://i.pinimg.com/736x/05/b0/be/05b0be2e36623baf6d8153f6103427fa.jpg">
+            <source src="https://media.gettyimages.com/id/1169213003/video/driving-fast-with-a-sports-car-on-a-winding-country-road-surrounded-by-lush-foliage.mp4?s=mp4-640x640-gi&k=20&c=jPhGRY0gb3XfV0oYPvDHXs9qVjHOdeZhl7qCxLAXGpw=" type="video/mp4">
+        </video>
+    </div>
+
+    <header class="page-header">
+        <nav>
+            <div class="nav_header">
+                <div class="nav_logo">
+                    <a href="index.html" class="logo" aria-label="AutoMobile home">
+                        <img src="https://d1csarkz8obe9u.cloudfront.net/posterpreviews/rental-car-logo-design-template-9916b15d89a5d05cb6a0ec86c37bde2c_screen.jpg?ts=1737696197" alt="Car Rental Logo" class="logo-dark">
+                        <span>AutoMobile</span>
+                    </a>
+                </div>
+                <div class="nav_menu_btn" id="menu_btn" aria-label="Open menu" role="button" tabindex="0">
+                    <i class="ri-menu-line" aria-hidden="true"></i>
+                </div>
+            </div>
+            <ul class="nav_links" id="nav-links">
+                <li><a href="user.html" aria-current="page">Dashboard</a></li>
+                <li><a href="deal.html">Rental</a></li>
+                <li class="nav_link--mobile-only"><button class="nav_link_btn" type="button" id="profileNavBtnMobile"><i class="ri-user-3-line" aria-hidden="true"></i> Profile</button></li>
+                <li><button class="nav_link_btn" type="button" id="settingsBtn"><i class="ri-settings-3-line" aria-hidden="true"></i> Settings</button></li>
+            </ul>
+            <div class="nav_btn">
+                <a class="btn" href="Rental.html">Book Now</a>
+                <button class="nav_profile_btn" type="button" id="profileNavBtn" aria-label="Open profile">
+                    <span class="nav_profile_btn__avatar" id="navProfileAvatar" aria-hidden="true">
+                        <img id="navProfileImg" alt="" />
+                        <span class="nav_profile_btn__avatar_text" id="navProfileAvatarText">U</span>
+                    </span>
+                    <span class="nav_profile_btn__name" id="navProfileName">User</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="page-main" id="main">
+        <section class="page-hero" aria-labelledby="user-title">
+            <div class="page-hero__inner">
+                <p class="page-hero__eyebrow">User Home</p>
+                <h1 id="user-title">Welcome, <span id="userName">User</span></h1>
+                <p class="page-hero__lead">Manage your profile, see bookings, and book your next ride.</p>
+                <div class="page-hero__cta">
+                    <a class="btn" href="Rental.html">Book a Car</a>
+                    <a class="btn btn--ghost" href="deal.html">Explore Deals</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="section_container user-content" id="userDashboard" aria-label="User dashboard">
+            <div class="dashboard">
+                <div class="dashboard__stats" aria-label="Quick stats">
+                    <article class="stat-card" aria-label="Total bookings">
+                        <div class="stat-card__icon" aria-hidden="true"><i class="ri-calendar-check-line"></i></div>
+                        <div class="stat-card__label">Total bookings</div>
+                        <div class="stat-card__value" id="statBookingsTotal">0</div>
+                    </article>
+                    <article class="stat-card" aria-label="Last booking">
+                        <div class="stat-card__icon" aria-hidden="true"><i class="ri-time-line"></i></div>
+                        <div class="stat-card__label">Last booking</div>
+                        <div class="stat-card__value" id="statLastBooking">—</div>
+                    </article>
+                    <article class="stat-card" aria-label="Account status">
+                        <div class="stat-card__icon" aria-hidden="true"><i class="ri-shield-user-line"></i></div>
+                        <div class="stat-card__label">Account status</div>
+                        <div class="stat-card__value" id="statProfileStatus">—</div>
+                    </article>
+                </div>
+
+                <div class="dashboard__grid">
+                    <article class="dash-card dash-card--profile">
+                        <div class="dash-card__header">
+                            <div>
+                                <h2>Your profile</h2>
+                                <p class="muted">Update your details and keep your account secure.</p>
+                            </div>
+                            <button class="btn-secondary btn-secondary--sm" type="button" id="openProfileEdit">
+                                <i class="ri-edit-2-line" aria-hidden="true"></i> Edit
+                            </button>
+                        </div>
+
+                        <div class="profile-mini" aria-label="Profile summary">
+                            <span class="profile-mini__avatar" id="dashProfileAvatar" aria-hidden="true">
+                                <img id="dashProfileImg" alt="" />
+                                <span class="profile-mini__avatar_text" id="dashProfileAvatarText">U</span>
+                            </span>
+                            <div class="profile-mini__meta">
+                                <div class="profile-mini__name" id="dashProfileName">User</div>
+                                <div class="profile-mini__email" id="dashProfileEmail">-</div>
+                            </div>
+                        </div>
+
+                        <div class="kv">
+                            <div class="kv__row"><span>Name</span><strong id="kvName">-</strong></div>
+                            <div class="kv__row"><span>Email</span><strong id="kvEmail">-</strong></div>
+                            <div class="kv__row"><span>Phone</span><strong id="kvPhone">-</strong></div>
+                        </div>
+
+                        <div class="dash-actions">
+                            <button class="btn-secondary" type="button" id="openPassword">
+                                <i class="ri-key-2-line" aria-hidden="true"></i> Change Password
+                            </button>
+                            <a class="btn-primary" href="Rental.html">
+                                <i class="ri-steering-2-line" aria-hidden="true"></i> Book a car
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="dash-card dash-card--bookings">
+                        <div class="dash-card__header">
+                            <div>
+                                <h2>Recent bookings</h2>
+                                <p class="muted">Your latest requests and confirmations.</p>
+                            </div>
+                            <button class="btn-secondary btn-secondary--sm" type="button" id="openBookings">
+                                <i class="ri-file-list-3-line" aria-hidden="true"></i> View all
+                            </button>
+                        </div>
+
+                        <div class="booking-list booking-list--compact" id="bookingList"></div>
+
+                        <div class="dash-actions dash-actions--right">
+                            <a class="btn-secondary" href="deal.html">
+                                <i class="ri-price-tag-3-line" aria-hidden="true"></i> Explore deals
+                            </a>
+                            <a class="btn-primary" href="Rental.html">
+                                <i class="ri-calendar-check-line" aria-hidden="true"></i> New booking
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="dash-card dash-card--tips" aria-label="Tips">
+                        <div class="dash-card__header">
+                            <div>
+                                <h2>Quick tips</h2>
+                                <p class="muted">A smoother pick-up experience, every time.</p>
+                            </div>
+                        </div>
+                        <ul class="tip-list">
+                            <li><i class="ri-checkbox-circle-line" aria-hidden="true"></i> Keep a valid ID ready at pickup.</li>
+                            <li><i class="ri-checkbox-circle-line" aria-hidden="true"></i> Verify pickup time & location before booking.</li>
+                            <li><i class="ri-checkbox-circle-line" aria-hidden="true"></i> Need help? Open Settings → Booking History.</li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="settings-backdrop" id="settingsBackdrop" aria-hidden="true"></div>
+    <aside class="settings" id="settingsPanel" aria-label="Settings panel" aria-hidden="true">
+        <div class="settings__header">
+            <h2>Settings</h2>
+            <button class="icon-btn" type="button" id="closeSettings" aria-label="Close settings"><i class="ri-close-line" aria-hidden="true"></i></button>
+        </div>
+        <div class="settings__tabs" role="tablist" aria-label="Settings tabs">
+            <button class="settings__tab" type="button" data-tab="profile" role="tab" aria-selected="false">
+                <span>Personal Details</span>
+                <i class="ri-arrow-right-s-line" aria-hidden="true"></i>
+            </button>
+            <button class="settings__tab" type="button" data-tab="password" role="tab" aria-selected="false">
+                <span>Change Password</span>
+                <i class="ri-arrow-right-s-line" aria-hidden="true"></i>
+            </button>
+            <button class="settings__tab" type="button" data-tab="bookings" role="tab" aria-selected="false">
+                <span>Booking History</span>
+                <i class="ri-arrow-right-s-line" aria-hidden="true"></i>
+            </button>
+        </div>
+
+        <div class="settings__body">
+            <section class="settings__panel" id="tab-profile" data-panel="profile" role="tabpanel">
+                <form class="form" id="profileForm">
+                    <div class="form__actions">
+                        <button class="btn-secondary" type="button" id="profileEditBtn"><i class="ri-edit-2-line" aria-hidden="true"></i> Edit</button>
+                    </div>
+
+                    <div class="profile-photo">
+                        <div class="profile-photo__preview" aria-hidden="true">
+                            <img id="profilePhotoPreview" alt="" />
+                        </div>
+                        <div class="profile-photo__meta">
+                            <div class="profile-photo__title">Profile Photo</div>
+                            <div class="profile-photo__actions">
+                                <input type="file" id="profilePhotoInput" accept="image/*" class="sr-only">
+                                <button class="btn-secondary" type="button" id="profilePhotoChange"><i class="ri-image-edit-line" aria-hidden="true"></i> Change</button>
+                                <button class="btn-secondary danger" type="button" id="profilePhotoRemove"><i class="ri-delete-bin-6-line" aria-hidden="true"></i> Remove</button>
+                            </div>
+                            <div class="form__status" id="photoStatus" aria-live="polite"></div>
+                        </div>
+                    </div>
+
+                    <label class="form__field">
+                        <span>Full Name</span>
+                        <input type="text" id="pName" required>
+                    </label>
+                    <label class="form__field">
+                        <span>Email</span>
+                        <input type="email" id="pEmail" required>
+                    </label>
+                    <label class="form__field">
+                        <span>Phone (readonly)</span>
+                        <input type="text" id="pPhone" readonly>
+                    </label>
+                    <button class="btn-primary" type="submit" id="profileSaveBtn">Save Changes</button>
+                    <div class="form__status" id="profileStatus" aria-live="polite"></div>
+                </form>
+            </section>
+
+            <section class="settings__panel" id="tab-password" data-panel="password" role="tabpanel">
+                <form class="form" id="passwordForm">
+                    <label class="form__field">
+                        <span>Old Password</span>
+                        <input type="password" id="oldPass" required>
+                    </label>
+                    <label class="form__field">
+                        <span>New Password</span>
+                        <input type="password" id="newPass" required>
+                    </label>
+                    <label class="form__field">
+                        <span>Confirm New Password</span>
+                        <input type="password" id="newPass2" required>
+                    </label>
+                    <button class="btn-primary" type="submit">Update Password</button>
+                    <div class="form__status" id="passwordStatus" aria-live="polite"></div>
+                </form>
+            </section>
+
+            <section class="settings__panel" id="tab-bookings" data-panel="bookings" role="tabpanel">
+                <div class="bookings-panel">
+                    <div class="bookings-panel__header">
+                        <h3>Your bookings</h3>
+                        <div class="bookings-panel__actions">
+                            <a class="btn-secondary" href="Rental.html">New booking</a>
+                            <button class="btn-secondary danger" type="button" id="clearBookings">Clear history</button>
+                        </div>
+                    </div>
+                    <div class="booking-list booking-list--full" id="bookingListFull"></div>
+                </div>
+            </section>
+        </div>
+
+        <div class="settings__footer">
+            <button class="btn-secondary danger" type="button" id="logoutBtn"><i class="ri-logout-box-r-line" aria-hidden="true"></i> Logout</button>
+        </div>
+    </aside>
+
+    <script src="/code/JavaScript/user.js" defer></script>
+</body>
+</html>

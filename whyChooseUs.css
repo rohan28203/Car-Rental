@@ -1,0 +1,143 @@
+/* Why Choose Us page uses index.css for core styles. This file adds page-specific layout. */
+
+.why-page .why-intro__grid{
+    display: grid;
+    grid-template-columns: 1.35fr 0.85fr;
+    gap: 1.5rem;
+    align-items: start;
+}
+
+.why-card{
+    background: rgba(255,255,255,0.92);
+    border-radius: 1rem;
+    padding: 2rem 1.75rem;
+    box-shadow: 0 18px 40px rgba(0,0,0,0.12);
+    backdrop-filter: blur(10px);
+}
+
+.why-card h2{
+    font-size: 1.8rem;
+    color: var(--text-dark);
+    margin-bottom: 0.65rem;
+}
+
+.why-card p{
+    color: var(--text-light);
+    line-height: 1.7;
+}
+
+.why-badges{
+    margin-top: 1.2rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+}
+
+.why-badge{
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: 999px;
+    border: 1px solid rgba(138,121,240,0.22);
+    background: rgba(138,121,240,0.1);
+    color: var(--text-dark);
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+.why-badge i{
+    color: var(--primary-color);
+    font-size: 1.1rem;
+}
+
+.why-stats{
+    background: rgba(255,255,255,0.92);
+    border-radius: 1rem;
+    padding: 1.5rem 1.25rem;
+    box-shadow: 0 18px 40px rgba(0,0,0,0.12);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+}
+
+.why-stat{
+    background: rgba(138,121,240,0.1);
+    border: 1px solid rgba(138,121,240,0.22);
+    border-radius: 0.9rem;
+    padding: 1rem 0.9rem;
+}
+
+.why-stat__value{
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--text-dark);
+}
+
+.why-stat__label{
+    margin-top: 0.15rem;
+    color: var(--text-light);
+}
+
+.why-steps__grid{
+    margin-top: 2rem;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    padding-left: 0;
+    list-style: none;
+}
+
+.why-steps > .section_header,
+.why-steps > .section_description{
+    color: rgba(255,255,255,0.96);
+    text-shadow: 0 10px 26px rgba(0,0,0,0.28);
+}
+
+.why-step{
+    background: rgba(255,255,255,0.92);
+    border-radius: 1rem;
+    padding: 1.35rem 1.25rem;
+    box-shadow: 0 14px 30px rgba(0,0,0,0.1);
+    display: grid;
+    grid-template-columns: 42px 1fr;
+    gap: 0.85rem;
+    align-items: start;
+}
+
+.why-step__num{
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--primary-color);
+    color: white;
+    font-weight: 800;
+}
+
+.why-step__body h3{
+    margin-top: 0.1rem;
+    margin-bottom: 0.35rem;
+    font-size: 1.15rem;
+    color: var(--text-dark);
+}
+
+.why-step__body p{
+    color: var(--text-light);
+    line-height: 1.6;
+}
+
+.why-faq > .section_header{
+    color: rgba(255,255,255,0.96);
+    text-shadow: 0 10px 26px rgba(0,0,0,0.28);
+}
+
+@media (max-width: 900px){
+    .why-page .why-intro__grid{
+        grid-template-columns: 1fr;
+    }
+    .why-steps__grid{
+        grid-template-columns: 1fr;
+    }
+}

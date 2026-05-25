@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rental Booking</title>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="/code/CSS/Rental.css">
+</head>
+<body>
+
+    <!-- Background video section -->
+    <div class="bg-video" aria-hidden="true">
+        <video class="bg-video__media" autoplay muted loop playsinline preload="auto"
+            poster="https://i.pinimg.com/736x/05/b0/be/05b0be2e36623baf6d8153f6103427fa.jpg">
+            <source src="../image/car-bg.mp4" type="video/mp4">
+            <source src="https://media.gettyimages.com/id/1169213003/video/driving-fast-with-a-sports-car-on-a-winding-country-road-surrounded-by-lush-foliage.mp4?s=mp4-640x640-gi&k=20&c=jPhGRY0gb3XfV0oYPvDHXs9qVjHOdeZhl7qCxLAXGpw=" type="video/mp4">
+        </video>
+    </div>
+
+    <!-- Rental Page section -->
+    <section class="rental-page">
+        <h1>Book Your Rental</h1>
+        <p>Rent a car quickly from this page. Fill in your pickup location, choose a car type, and set pickup and return dates.</p>
+        <form class="rental-form" id="rental-form">
+            <div class="field">
+                <label for="pickup-location">Pick-up Location</label>
+                <input type="text" id="pickup-location" name="pickup_location" placeholder="City or airport" required>
+            </div>
+            <div class="field">
+                <label for="car-type">Car Type</label>
+                <select id="car-type" name="car_type" required>
+                    <option value="">Choose car type</option>
+                    <option value="Hatchback">Hatchback</option>
+                    <option value="Sedan">Sedan</option>
+                    <option value="SUV">SUV</option>
+                    <option value="Luxury">Luxury</option>
+                </select>
+            </div>
+            <div class="field">
+                <label for="pickup-date">Pick-up Date</label>
+                <input type="date" id="pickup-date" name="pickup_date" required>
+            </div>
+            <div class="field">
+                <label for="return-date">Return Date</label>
+                <input type="date" id="return-date" name="return_date" required>
+            </div>
+            <div class="field">
+                <label for="pickup-time">Pick-up Time</label>
+                <input type="time" id="pickup-time" name="pickup_time" required>
+            </div>
+            <div class="field">
+                <label for="passengers">Passengers</label>
+                <select id="passengers" name="passengers" required>
+                    <option value="">Select passengers</option>
+                    <option value="2">2 people</option>
+                    <option value="4">4 people</option>
+                    <option value="5">5 people</option>
+                    <option value="7">7 people</option>
+                </select>
+            </div>
+
+            <!-- Available Car Results Section (hidden until search is performed) -->
+            <div class="field field--full car-results hidden" id="car-results" aria-live="polite">
+                <div class="car-results__header">
+                    <h2 class="car-results__title">Available Cars</h2>
+                    <p class="car-results__subtitle" id="car-results-subtitle"></p>
+                </div>
+                <div class="car-results__error hidden" id="car-results-error"></div>
+                <div class="car-grid" id="car-grid"></div>
+            </div>
+            <input type="hidden" id="selected-car" name="selected_car">
+            <input type="hidden" id="selected-price" name="selected_price_per_day">
+            <button type="submit">Submit Rental Request <i class="ri-send-plane-fill"></i></button>
+        </form>
+
+        <!-- Customer Information Form (hidden until a car is selected) -->
+        <form class="customer-form hidden" id="customer-form" novalidate>
+            <div class="field">
+                <label for="customer-name">Full Name</label>
+                <input type="text" id="customer-name" name="customer_name" placeholder="Enter your name" autocomplete="name" required>
+            </div>
+            <div class="field">
+                <label for="customer-phone">Phone Number</label>
+                <input type="tel" id="customer-phone" name="customer_phone" placeholder="e.g. 9876543210" autocomplete="tel"
+                    inputmode="tel" pattern="^[0-9+()\\-\\s]{7,20}$" required>
+            </div>
+            <div class="field field--full otp-actions" aria-label="Phone verification">
+                <button type="button" class="btn-secondary" id="customer-send-otp">Send OTP</button>
+                <div class="otp-status" id="customer-otp-status" aria-live="polite"></div>
+            </div>
+            <div class="field field--full hidden" id="customer-otp-field">
+                <label for="customer-otp">Verification Code (OTP)</label>
+                <input type="text" id="customer-otp" placeholder="Enter 6 digit OTP" inputmode="numeric" autocomplete="one-time-code">
+                <div class="otp-help">
+                    <span id="customer-otp-help">We’ll send a code to your phone.</span>
+                    <button class="link-btn" type="button" id="customer-resend-otp" disabled>Resend</button>
+                </div>
+            </div>
+            <div class="field">
+                <label for="customer-email">Email</label>
+                <input type="email" id="customer-email" name="customer_email" placeholder="name@example.com" autocomplete="email" required>
+            </div>
+            <div class="field">
+                <label for="driving-licence">Driving Licence No.</label>
+                <input type="text" id="driving-licence" name="driving_licence" placeholder="DL number" autocomplete="off" required>
+            </div>
+            <div class="field">
+                <label for="customer-dob">Date of Birth</label>
+                <input type="date" id="customer-dob" name="customer_dob" required>
+            </div>
+            <div class="field">
+                <label for="id-proof">ID Proof</label>
+                <select id="id-proof" name="id_proof" required>
+                    <option value="">Select ID proof</option>
+                    <option value="Aadhaar">Aadhaar</option>
+                    <option value="Passport">Passport</option>
+                    <option value="Voter ID">Voter ID</option>
+                </select>
+            </div>
+            <div class="field hidden" id="id-proof-number-field">
+                <label for="id-proof-number" id="id-proof-number-label">ID Proof Number</label>
+                <input type="text" id="id-proof-number" name="id_proof_number" placeholder="Enter ID number"
+                    autocomplete="off" inputmode="text" pattern="^[A-Za-z0-9\\-\\/\\s]{4,30}$">
+            </div>
+            <div class="field field--full">
+                <label for="customer-address">Address</label>
+                <textarea id="customer-address" name="customer_address" rows="3" placeholder="Full address" autocomplete="street-address" required></textarea>
+            </div>
+            <div class="field field--full">
+                <label for="customer-notes">Any other information (optional)</label>
+                <textarea id="customer-notes" name="customer_notes" rows="3" placeholder="Notes / special requests"></textarea>
+            </div>
+            <div class="form-actions">
+                <button type="button" class="btn-secondary" id="back-to-rental"><i class="ri-arrow-left-line"></i> Back</button>
+                <button type="submit" class="btn-primary" id="confirm-booking-btn">Confirm Booking <i class="ri-check-line"></i></button>
+            </div>
+        </form>
+
+
+        <div class="confirmation" id="confirmation"></div>
+    </section>
+    <script src="/code/JavaScript/Rental.js"></script>
+</body>
+</html>
